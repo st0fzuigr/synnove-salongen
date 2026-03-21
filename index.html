@@ -11,9 +11,9 @@
     :root {
       --cream: #F5F0E8;
       --warm-white: #FDFBF7;
-      --sage: #8B9E7E;
-      --sage-light: #C2CEAE;
-      --sage-dark: #5E7053;
+      --sage: #324943;
+      --sage-light: #a0b09f;
+      --sage-dark: #263a35;
       --earth: #A68B6B;
       --earth-light: #C4AA8C;
       --charcoal: #3A3632;
@@ -200,8 +200,8 @@
       font-size: 0.72rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: #324943;
-      border: 1px solid #a0b09f;
+      color: var(--sage);
+      border: 1px solid var(--sage-light);
       padding: 0.5rem 1.4rem;
       border-radius: 50px;
       margin-bottom: 2rem;
@@ -247,7 +247,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: #324943;
+      background: var(--sage);
       color: white;
       padding: 1rem 2.2rem;
       border-radius: 50px;
@@ -259,7 +259,7 @@
     }
 
     .hero-cta:hover {
-      background: #263a35;
+      background: var(--sage-dark);
       transform: translateY(-2px);
       box-shadow: 0 8px 30px rgba(50, 73, 67, 0.3);
     }
@@ -777,7 +777,7 @@
 
   <!-- NAVIGATION -->
   <nav id="navbar">
-    <a href="#" class="nav-logo">Synnøve <span>Salongen</span></a>
+    <a href="#" class="nav-logo"></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#om">Om meg</a></li>
       <li><a href="#salongen">Salongen</a></li>
