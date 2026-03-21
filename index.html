@@ -55,15 +55,19 @@
     }
 
     .nav-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
-      font-weight: 500;
-      color: var(--charcoal);
-      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
       text-decoration: none;
     }
 
-    .nav-logo span { color: var(--sage); }
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+    }
+
+    nav.scrolled .nav-logo img {
+      height: 30px;
+    }
 
     .nav-links {
       display: flex;
@@ -174,12 +178,12 @@
 
     .hero-photo:nth-child(1) {
       grid-column: span 2;
-      aspect-ratio: 16/9;
+      aspect-ratio: 4/3;
       border-radius: 18px;
     }
 
     .hero-photo:nth-child(1) img {
-      object-position: center 15%;
+      object-position: center top;
     }
 
     .hero-photo:nth-child(2) {
@@ -769,7 +773,7 @@
 
   <!-- NAVIGATION -->
   <nav id="navbar">
-    <a href="#" class="nav-logo">Synnøve <span>Salongen</span></a>
+    <a href="#" class="nav-logo"><img src="images/logo.png" alt="Synnøve Salongen"></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#om">Om meg</a></li>
       <li><a href="#salongen">Salongen</a></li>
