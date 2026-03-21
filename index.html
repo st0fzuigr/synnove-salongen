@@ -118,34 +118,72 @@
       align-items: center;
       position: relative;
       overflow: hidden;
+      background: var(--cream);
     }
 
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .hero-bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 30%;
-    }
-
-    .hero-bg::after {
+    .hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(245, 240, 232, 0.93) 0%, rgba(245, 240, 232, 0.78) 40%, rgba(245, 240, 232, 0.45) 100%);
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(139, 158, 126, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(232, 213, 200, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(166, 139, 107, 0.06) 0%, transparent 70%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 6rem 2rem 2rem;
+      width: 100%;
     }
 
     .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 650px;
-      padding: 2rem 2rem 2rem 6vw;
       animation: fadeUp 1.2s ease-out;
+    }
+
+    .hero-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+      animation: fadeUp 1.2s ease-out 0.4s both;
+    }
+
+    .hero-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(58, 54, 50, 0.1);
+      transition: transform 0.4s ease;
+    }
+
+    .hero-photo:hover { transform: translateY(-4px); }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-photo:nth-child(1) {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+      border-radius: 18px;
+    }
+
+    .hero-photo:nth-child(2) {
+      aspect-ratio: 1;
+    }
+
+    .hero-photo:nth-child(3) {
+      aspect-ratio: 1;
     }
 
     @keyframes fadeUp {
@@ -693,6 +731,8 @@
       .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
       .showcase { grid-template-columns: 1fr; }
       .showcase-img { aspect-ratio: 16/9; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-photos { max-width: 500px; }
     }
 
     @media (max-width: 600px) {
@@ -739,20 +779,30 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg">
-      <img src="images/salon-exterior.jpg" alt="Synnøve Salongen fasade">
-    </div>
-    <div class="hero-content">
-      <div class="hero-badge">Frisør i over 50 år</div>
-      <h1>Synnøve<br><em>Salongen</em></h1>
-      <p class="hero-tagline">
-        Kompetanse, tilstedeværelse, ærlige råd og trygt håndtverk.<br>
-        Et sted hvor du kan senke skuldrene og kjenne deg hjemme.
-      </p>
-      <a href="#kontakt" class="hero-cta">
-        Bestill time
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">Frisør i over 50 år</div>
+        <h1>Synnøve<br><em>Salongen</em></h1>
+        <p class="hero-tagline">
+          Kompetanse, tilstedeværelse, ærlige råd og trygt håndtverk.<br>
+          Et sted hvor du kan senke skuldrene og kjenne deg hjemme.
+        </p>
+        <a href="#kontakt" class="hero-cta">
+          Bestill time
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-photos">
+        <div class="hero-photo">
+          <img src="images/salon-exterior.jpg" alt="Synnøve Salongen fasade">
+        </div>
+        <div class="hero-photo">
+          <img src="images/brand.jpg" alt="Synnøve Salongen">
+        </div>
+        <div class="hero-photo">
+          <img src="images/editorial.jpg" alt="Kreativt hårarbeid">
+        </div>
+      </div>
     </div>
     <div class="hero-scroll">
       <span>Scroll</span>
