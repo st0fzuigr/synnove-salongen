@@ -178,6 +178,10 @@
       border-radius: 18px;
     }
 
+    .hero-photo:nth-child(1) img {
+      object-position: center 15%;
+    }
+
     .hero-photo:nth-child(2) {
       aspect-ratio: 1;
     }
@@ -474,7 +478,7 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       grid-auto-rows: 280px;
       gap: 1rem;
     }
@@ -905,13 +909,7 @@
           <img src="images/hair1.jpg" alt="Lyst hår styling">
         </div>
         <div class="gallery-item reveal" onclick="openLightbox(this)">
-          <img src="images/editorial.jpg" alt="Kreativt hårarbeid">
-        </div>
-        <div class="gallery-item reveal" onclick="openLightbox(this)">
           <img src="images/hair3.jpg" alt="Hårklipp og farge">
-        </div>
-        <div class="gallery-item reveal" onclick="openLightbox(this)">
-          <img src="images/brand.jpg" alt="Synnøve Salongen">
         </div>
       </div>
     </div>
@@ -977,20 +975,15 @@
           </div>
         </div>
 
-        <div class="contact-form reveal">
-          <div class="form-group">
-            <label>Ditt navn</label>
-            <input type="text" placeholder="Skriv ditt navn">
+        <div class="contact-cta reveal" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--warm-white); border-radius: 20px; padding: 3.5rem 2.5rem; border: 1px solid rgba(139, 158, 126, 0.12);">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--sage-light), var(--sage)); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" style="width: 28px; height: 28px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </div>
-          <div class="form-group">
-            <label>Telefon eller e-post</label>
-            <input type="text" placeholder="Hvordan kan jeg nå deg?">
-          </div>
-          <div class="form-group">
-            <label>Melding</label>
-            <textarea placeholder="Fortell meg hva du ønsker, eller når du har lyst til å komme..."></textarea>
-          </div>
-          <button class="form-submit" type="button">Send melding</button>
+          <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.8rem;">Timebestilling kun per telefon</p>
+          <p style="font-size: 0.92rem; color: var(--text-light); line-height: 1.7; margin-bottom: 2rem; max-width: 320px;">Ring meg for å avtale en tid som passer deg. Jeg ser frem til å høre fra deg.</p>
+          <a href="tel:+4793832201" style="display: inline-flex; align-items: center; gap: 0.6rem; background: var(--sage); color: white; padding: 1rem 2.2rem; border-radius: 50px; text-decoration: none; font-size: 1rem; letter-spacing: 0.02em; transition: all 0.4s ease;">
+            +47 938 32 201
+          </a>
         </div>
       </div>
     </div>
