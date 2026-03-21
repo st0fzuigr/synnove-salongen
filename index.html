@@ -214,6 +214,14 @@
       animation: fadeUp 1.2s ease-out 0.2s both;
     }
 
+    .hero-logo {
+      display: block;
+      max-width: 380px;
+      width: 100%;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 1.2s ease-out 0.3s both;
+    }
+
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(3rem, 7vw, 5.5rem);
@@ -482,7 +490,7 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       grid-auto-rows: 280px;
       gap: 1rem;
     }
@@ -790,7 +798,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-badge">Frisør i over 50 år</div>
-        <h1>Synnøve<br><em>Salongen</em></h1>
+        <img src="images/logo-main.jpg" alt="Synnøve Salongen" class="hero-logo">
         <p class="hero-tagline">
           Kompetanse, tilstedeværelse, ærlige råd og trygt håndtverk.<br>
           Et sted hvor du kan senke skuldrene og kjenne deg hjemme.
@@ -913,7 +921,13 @@
           <img src="images/hair1.jpg" alt="Lyst hår styling">
         </div>
         <div class="gallery-item reveal" onclick="openLightbox(this)">
+          <img src="images/hair5.jpg" alt="Kobber krøller">
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(this)">
           <img src="images/hair3.jpg" alt="Hårklipp og farge">
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(this)">
+          <img src="images/hair4.jpg" alt="Varm blond">
         </div>
       </div>
     </div>
