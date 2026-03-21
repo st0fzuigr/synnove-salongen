@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synnøve Salongen – Frisør med hjerte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --warm-white: #FDFBF7;
+      --sage: #8B9E7E;
+      --sage-light: #C2CEAE;
+      --sage-dark: #5E7053;
+      --earth: #A68B6B;
+      --earth-light: #C4AA8C;
+      --charcoal: #3A3632;
+      --text: #4A4541;
+      --text-light: #7A756F;
+      --blush: #E8D5C8;
+      --blush-light: #F2E8DF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      color: var(--text);
+      background: var(--warm-white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.5s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(253, 251, 247, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(58, 54, 50, 0.06);
+      padding: 0.8rem 2rem;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--sage); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--sage);
+      transition: width 0.35s ease;
+    }
+
+    .nav-links a:hover { color: var(--sage-dark); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      width: 24px;
+      height: 1.5px;
+      background: var(--charcoal);
+      transition: all 0.3s ease;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(245, 240, 232, 0.93) 0%, rgba(245, 240, 232, 0.78) 40%, rgba(245, 240, 232, 0.45) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      padding: 2rem 2rem 2rem 6vw;
+      animation: fadeUp 1.2s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      border: 1px solid var(--sage-light);
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      margin-bottom: 2rem;
+      background: rgba(253, 251, 247, 0.6);
+      backdrop-filter: blur(6px);
+      animation: fadeUp 1.2s ease-out 0.2s both;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: 1.6rem;
+      animation: fadeUp 1.2s ease-out 0.3s both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--sage-dark);
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 1.2s ease-out 0.5s both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--sage);
+      color: white;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      transition: all 0.4s ease;
+      animation: fadeUp 1.2s ease-out 0.7s both;
+    }
+
+    .hero-cta:hover {
+      background: var(--sage-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(94, 112, 83, 0.25);
+    }
+
+    .hero-cta svg { width: 16px; height: 16px; transition: transform 0.3s; }
+    .hero-cta:hover svg { transform: translateX(3px); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-light);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 3;
+      animation: fadeUp 1.2s ease-out 1s both;
+    }
+
+    .hero-scroll .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--sage-light), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ─── SECTION UTILITIES ─── */
+    section { padding: 7rem 2rem; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ─── ABOUT ─── */
+    .about { background: var(--warm-white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image-wrap { position: relative; }
+
+    .about-image {
+      position: relative;
+      border-radius: 200px 200px 20px 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(58, 54, 50, 0.12);
+    }
+
+    .about-image img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .about-accent-2 {
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--blush);
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    .about-text p {
+      font-size: 1.02rem;
+      line-height: 1.9;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--blush);
+    }
+
+    .stat { text-align: center; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--sage-dark);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── SALON SHOWCASE ─── */
+    .showcase {
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+    }
+
+    .showcase-img {
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .showcase-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .showcase-img:hover img { transform: scale(1.04); }
+
+    /* ─── VALUES ─── */
+    .values {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .value-card {
+      padding: 2.5rem 1.5rem;
+      border-radius: 16px;
+      background: var(--warm-white);
+      border: 1px solid rgba(139, 158, 126, 0.12);
+      transition: all 0.4s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(58, 54, 50, 0.06);
+    }
+
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-light), var(--sage));
+      margin: 0 auto 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .value-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.7rem;
+    }
+
+    .value-card p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text-light);
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery { background: var(--warm-white); }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 280px;
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover { transform: scale(1.02); }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item.tall { grid-row: span 2; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(58, 54, 50, 0.92);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox img {
+      max-width: 85vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.4);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+    /* ─── TESTIMONIAL ─── */
+    .testimonial {
+      background: var(--sage-dark);
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(194, 206, 174, 0.1) 0%, transparent 60%);
+    }
+
+    .testimonial .container { position: relative; z-index: 2; }
+
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+
+    .testimonial-quote::before {
+      content: '"';
+      display: block;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--sage-light);
+      opacity: 0.4;
+      margin-bottom: -1rem;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact { background: var(--cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-detail-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--sage-dark);
+    }
+
+    .contact-detail-icon svg { width: 18px; height: 18px; }
+
+    .contact-detail-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .contact-detail-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid var(--blush);
+      border-radius: 10px;
+      background: var(--warm-white);
+      font-family: 'Lora', serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(139, 158, 126, 0.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      align-self: flex-start;
+      background: var(--sage);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-family: 'Lora', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .form-submit:hover {
+      background: var(--sage-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(94, 112, 83, 0.2);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 0.8rem;
+    }
+
+    footer p { font-size: 0.8rem; letter-spacing: 0.04em; }
+
+    .footer-leaf {
+      color: var(--sage-light);
+      opacity: 0.4;
+      margin: 0.8rem 0;
+      font-size: 1.2rem;
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image-wrap { max-width: 360px; margin: 0 auto; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .showcase { grid-template-columns: 1fr; }
+      .showcase-img { aspect-ratio: 16/9; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 5rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(253, 251, 247, 0.98);
+        backdrop-filter: blur(12px);
+        padding: 1.5rem 2rem;
+        gap: 1.2rem;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+      }
+
+      .hero-content { padding: 2rem 1.5rem; }
+      .values-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+      .gallery-item.tall { grid-row: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Synnøve <span>Salongen</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#om">Om meg</a></li>
+      <li><a href="#salongen">Salongen</a></li>
+      <li><a href="#galleri">Galleri</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Meny">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="images/salon-exterior.jpg" alt="Synnøve Salongen fasade">
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">Frisør i over 50 år</div>
+      <h1>Synnøve<br><em>Salongen</em></h1>
+      <p class="hero-tagline">
+        Kompetanse, tilstedeværelse, ærlige råd og trygt håndtverk.<br>
+        Et sted hvor du kan senke skuldrene og kjenne deg hjemme.
+      </p>
+      <a href="#kontakt" class="hero-cta">
+        Bestill time
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="om">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <div class="about-image">
+            <img src="images/portrait.jpg" alt="Synnøve">
+          </div>
+          <div class="about-accent"></div>
+          <div class="about-accent-2"></div>
+        </div>
+
+        <div class="about-text reveal">
+          <p class="section-label">🌿 Om salongen</p>
+          <h2 class="section-title">Mer enn bare hår</h2>
+          <p>Hos meg handler det om mer enn hår. Det handler om å bli sett, lyttet til og møtt som den du er.</p>
+          <p>Jeg har jobbet som frisør i over 50 år, og gjennom årene har jeg erfart at det som virkelig betyr noe, er møtet mellom mennesker.</p>
+          <p>I stolen min skal du få være deg selv. Her er det rom for ro, ærlige samtaler, latter – og stillhet. Jeg jobber med helhet, hvor det ytre uttrykket får speile det som er ekte på innsiden.</p>
+          <p><em>Velkommen til et sted hvor du kan senke skuldrene og kjenne deg hjemme.</em></p>
+
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-number">50+</div>
+              <div class="stat-label">års erfaring</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">42</div>
+              <div class="stat-label">år som selvstendig</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALON SHOWCASE -->
+  <section class="showcase" id="salongen">
+    <div class="showcase-img">
+      <img src="images/salon-interior.jpg" alt="Salongen resepsjon">
+    </div>
+    <div class="showcase-img">
+      <img src="images/salon-lounge.jpg" alt="Salongen venteområde">
+    </div>
+    <div class="showcase-img">
+      <img src="images/salon-products.jpg" alt="Goldwell produkter">
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="container">
+      <p class="section-label reveal">Hva jeg står for</p>
+      <h2 class="section-title reveal">Bygget på tillit</h2>
+
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="value-icon">✦</div>
+          <h3>Kompetanse</h3>
+          <p>Fem tiår med erfaring, kunnskap og dedikasjon til faget.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">♡</div>
+          <h3>Tilstedeværelse</h3>
+          <p>Du får min fulle oppmerksomhet og tid. Ingen stress, ingen hastverk.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">☼</div>
+          <h3>Ærlige råd</h3>
+          <p>Ekte tilbakemeldinger som hjelper deg å finne ditt beste uttrykk.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">⚘</div>
+          <h3>Tillit</h3>
+          <p>Et trygt rom hvor du kan være deg selv, akkurat som du er.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="galleri">
+    <div class="container">
+      <div class="gallery-header">
+        <p class="section-label reveal">Galleri</p>
+        <h2 class="section-title reveal">Fra salongen</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item tall reveal" onclick="openLightbox(this)">
+          <img src="images/hair2.jpg" alt="Blond hårfarge">
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(this)">
+          <img src="images/hair1.jpg" alt="Lyst hår styling">
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(this)">
+          <img src="images/editorial.jpg" alt="Kreativt hårarbeid">
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(this)">
+          <img src="images/hair3.jpg" alt="Hårklipp og farge">
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(this)">
+          <img src="images/brand.jpg" alt="Synnøve Salongen">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Lukk">✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <div class="container reveal">
+      <div class="testimonial-quote">
+        Hos Synnøve handler det ikke bare om å få en ny frisyre – det handler om å bli sett og ivaretatt som menneske. Jeg går alltid derfra med et smil.
+      </div>
+      <div class="testimonial-author">— En fornøyd kunde</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontakt">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="section-label">Ta kontakt</p>
+          <h2 class="section-title">Bestill din time</h2>
+          <p style="font-size: 0.95rem; line-height: 1.8; color: var(--text); margin-bottom: 2.5rem;">
+            Ring eller send melding for å avtale en tid som passer deg. Jeg ser frem til å møte deg.
+          </p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Telefon</div>
+              <div class="contact-detail-text">
+                <a href="tel:+4793832201" style="color: var(--text); text-decoration: none;">+47 938 32 201</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Adresse</div>
+              <div class="contact-detail-text">Jærbubråtet 1, 4330 Ålgård</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Åpningstider</div>
+              <div class="contact-detail-text">Etter avtale</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form reveal">
+          <div class="form-group">
+            <label>Ditt navn</label>
+            <input type="text" placeholder="Skriv ditt navn">
+          </div>
+          <div class="form-group">
+            <label>Telefon eller e-post</label>
+            <input type="text" placeholder="Hvordan kan jeg nå deg?">
+          </div>
+          <div class="form-group">
+            <label>Melding</label>
+            <textarea placeholder="Fortell meg hva du ønsker, eller når du har lyst til å komme..."></textarea>
+          </div>
+          <button class="form-submit" type="button">Send melding</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Synnøve Salongen</div>
+    <div class="footer-leaf">🌿</div>
+    <p>Frisør med hjerte – siden 1970-tallet</p>
+    <p style="margin-top: 1.5rem; font-size: 0.72rem; opacity: 0.5;">© 2026 Synnøve Salongen. Alle rettigheter reservert.</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function openLightbox(el) {
+      document.getElementById('lightbox-img').src = el.querySelector('img').src;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+
+</body>
+</html>
